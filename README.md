@@ -1,53 +1,39 @@
-# Resume-Parser-with-GUI-and-CSV-Export
-Resume Parser  user-friendly GUI and automatic CSV export. This tool extracts structured information from resumes (PDF or DOCX), such as name, contact details, education, experience, and skills.  ✅ Features 🔍 Resume Parsing using NLP (via pyresparser)  🖱️ Simple GUI for selecting files (Tkinter-based)   Technologies Used Python 
-Resume Parser with GUI and CSV Export
-A modified version of pyresparser — enhanced with a user-friendly GUI and automatic CSV export. This tool extracts structured information from resumes (PDF or DOCX), such as name, contact details, education, experience, and skills.
+# Resume Parser with GUI and CSV Export
 
-✅ Features
-🔍 Resume Parsing using NLP (via pyresparser)
+A Python/Tkinter recruitment utility enhanced by Govind Singh Kushwah, using the third-party pyresparser NLP library to extract structured information from resumes.
 
-🖱️ Simple GUI for selecting files (Tkinter-based)
+## Features
+- PDF and DOCX selection via Tkinter.
+- NLP extraction of available contact, skills, education and experience fields via pyresparser.
+- pandas DataFrame conversion and local CSV export.
 
-📁 Support for PDF and DOCX
+## Architecture
 
-📊 Exports parsed data to results.csv
+```mermaid
+flowchart LR
+ A[PDF or DOCX] --> B[File picker]
+ B --> C[pyresparser NLP]
+ C --> D[pandas DataFrame]
+ D --> E[results.csv]
+```
 
-🖥️ One-click .exe file available (no Python installation required)
+## Getting started
 
-🧠 Technologies Used
-Python 3
+Use an isolated Python environment with Tkinter. Legacy pyresparser may require compatible spaCy versions and models. This is indicative setup, not a verified lockfile:
 
-pyresparser (NLP resume extraction)
-
-Tkinter (GUI)
-
-pandas (CSV export)
-
-spaCy & NLTK (NLP models)
-
-🚀 How It Works
-Launch the app (.py or .exe)
-
-Click "Parse Resume"
-
-Select a resume file
-
-Extracted details are shown and saved to a results.csv file
-
-📦 Getting Started (for source users)
-bash
-Copy
-Edit
-pip install -r requirements.txt
+```sh
+python -m pip install pyresparser pandas
 python -m nltk.downloader words stopwords
 python -m spacy download en_core_web_sm
 python run_parser_gui.py
-📁 File Structure
-bash
-Copy
-Edit
-ResumeParser-GUI/
-├── run_parser_gui.py       # Main GUI script
-├── requirements.txt        # Dependencies
-├── dist/                   # Contains built .exe file
-└── results.csv             # Output after parsing
+```
+
+Select a synthetic resume and inspect results.csv in the working directory. Each run overwrites this file. Previously documented requirements.txt and packaged executable are not present in the inspected root directory.
+
+## Limitations and privacy
+
+Extraction quality depends on format and dependencies. Scanned PDFs are not guaranteed to work. Batch parsing, OCR, candidate scoring and autonomous decisions are not implemented. Keep real resumes and generated CSVs private; use synthetic fixtures and human review. Respect upstream library rights.
+
+## Validation roadmap
+
+Source inspected; no fresh runtime or accuracy test performed. Next steps: pin compatible dependencies, add error handling and synthetic fixtures, and measure field-level extraction accuracy.
