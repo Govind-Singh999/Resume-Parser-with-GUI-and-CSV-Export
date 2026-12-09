@@ -1,0 +1,27 @@
+name: Resume parser wrapper regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pandas==2.2.3 pytest
+      - name: Test GUI wrapper and CSV export (mock NLP backend)
+        env:
+          DISPLAY: ""
+        run: python -m pytest -q tests

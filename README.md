@@ -46,3 +46,7 @@ Source inspected; no fresh runtime or accuracy test performed. Next steps: pin c
 ## Related work
 
 Resume parsing, recruitment data extraction and local CSV export using pyresparser, pandas and Tkinter. Compatibility and extraction accuracy remain unverified. See the [GOVIND AI LABS portfolio](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md) for related projects, reproducible examples and documented limitations.
+
+## Automated regression tests
+
+The GUI now starts only when launched explicitly. The legacy NLP dependency is loaded when a resume is selected. CI tests the wrapper, cancellation, parser interface with a synthetic substitute, and actual pandas CSV export. It does not install or validate pyresparser's NLP stack, parse a real resume, or test an actual desktop display. Run `python -m pip install pandas==2.2.3 pytest` followed by `python -m pytest -q tests` with Python 3.13 and Tkinter available.
