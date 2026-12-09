@@ -1,4 +1,9 @@
-# Resume Parser with GUI and CSV Export
+# Resume Parser | Python NLP, PDF/DOCX GUI & CSV Export
+
+**GOVIND AI LABS — Govind Singh Kushwah**
+
+[Explore the public project directory](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md)
+
 
 A Python/Tkinter recruitment utility enhanced by Govind Singh Kushwah, using the third-party pyresparser NLP library to extract structured information from resumes.
 
@@ -37,3 +42,7 @@ Extraction quality depends on format and dependencies. Scanned PDFs are not guar
 ## Validation roadmap
 
 Source inspected; no fresh runtime or accuracy test performed. Next steps: pin compatible dependencies, add error handling and synthetic fixtures, and measure field-level extraction accuracy.
+
+## Related work
+
+Resume parsing, recruitment data extraction and local CSV export using pyresparser, pandas and Tkinter. Compatibility and extraction accuracy remain unverified. See the [GOVIND AI LABS portfolio](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md) for related projects, reproducible examples and documented limitations.
